@@ -338,7 +338,7 @@ Tool errors come back as MCP tool errors with an `error` message and an `error_t
 |-------|---------|------------|
 | `MissingApiKeyError` | `SCRAPEBADGER_API_KEY` is not set | Set it in the server's environment and restart the server |
 | `AuthenticationError` | Invalid API key | Check your `SCRAPEBADGER_API_KEY` |
-| `RateLimitError` | Too many requests | Wait and retry, or upgrade your plan |
+| `RateLimitError` | Too many requests at the same time: your account is already running as many as its max concurrency allows | Wait a second and retry, run fewer tool calls in parallel, or upgrade your plan |
 | `InsufficientCreditsError` | Out of credits | Buy more at [scrapebadger.com](https://scrapebadger.com) |
 | `NotFoundError` | User, tweet or listing not found | Check the username, ID or URL |
 
@@ -393,10 +393,14 @@ curl -LsSf https://astral.sh/uv/install.sh | sh
 powershell -c "irm https://astral.sh/uv/install.ps1 | iex"
 ```
 
-### Rate limit errors
+### "Too many concurrent requests" (`RateLimitError`)
 
-ScrapeBadger has usage limits based on your plan. If you hit them, send fewer requests, use
-smaller `max_results`, or upgrade your plan at [scrapebadger.com](https://scrapebadger.com).
+Every ScrapeBadger account has a max concurrency: how many requests it can run at the same time,
+across all of its API keys. There is no per-minute limit. A tool call made while that many are
+already running fails with `RateLimitError` and isn't billed. Retry it after a second, and have
+your assistant run fewer tool calls in parallel. Requests your other apps send with the same
+account count too. For more at once, upgrade your plan on the
+[pricing page](https://scrapebadger.com/pricing). See [Concurrency](https://docs.scrapebadger.com/concurrency).
 
 ---
 
