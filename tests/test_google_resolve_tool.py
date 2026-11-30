@@ -122,13 +122,13 @@ async def test_an_all_get_catalog_lists_every_tool_but_the_post_one(
 ) -> None:
     tools = await listed(monkeypatch, [row("GET", path) for path in TOOL_PATHS.values()])
     assert set(tools) == set(TOOL_PATHS) - {TOOL}
-    assert len(tools) == 30
+    assert len(tools) == 31
 
 
 async def test_default_catalog_lists_the_tool_next_to_search_google() -> None:
     names = [tool.name for tool in await list_tools()]
     assert {TOOL, "search_google"} <= set(names)
-    assert len(names) == len(TOOL_PATHS) == 31
+    assert len(names) == len(TOOL_PATHS) == 32
 
 
 # ------------------------------------------------------- schema and wording
