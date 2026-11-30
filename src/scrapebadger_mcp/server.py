@@ -22,6 +22,7 @@ from mcp.server.stdio import stdio_server
 from mcp.types import CallToolResult, TextContent, Tool
 from pydantic import BaseModel, Field, field_validator, model_validator
 from scrapebadger import ScrapeBadger, ScrapeBadgerError
+from scrapebadger.twitter import CommunitySearchTweetType
 
 TOOL_PATHS = {
     "get_twitter_user_profile": "/v1/twitter/users/{username}/by_username",
@@ -40,6 +41,7 @@ TOOL_PATHS = {
     "get_twitter_list_tweets": "/v1/twitter/lists/{list_id}/tweets",
     "get_twitter_community_detail": "/v1/twitter/communities/{community_id}",
     "search_twitter_communities": "/v1/twitter/communities/search",
+    "search_twitter_community_tweets": "/v1/twitter/communities/search_tweets",
     "search_google": "/v1/google/search",
     "google_ai_mode_search": "/v1/google/ai-mode/search",
     "google_resolve_links": "/v1/google/resolve",
@@ -217,6 +219,17 @@ class SearchCommunitiesArgs(BaseModel):
     """Arguments for searching communities."""
 
     query: str = Field(description="Search query for communities")
+
+
+class SearchCommunityTweetsArgs(BaseModel):
+    """Arguments for searching tweets across communities."""
+
+    query: str = Field(description="Search query string")
+    tweet_type: Literal["Top", "Latest"] = Field(
+        default="Top",
+        description='Tab to read: "Top" (ranked by X) or "Latest" (most recent first)',
+    )
+    max_results: int = Field(default=20, ge=1, le=100, description="Max results (1-100)")
 
 
 class SearchGoogleArgs(BaseModel):
@@ -714,6 +727,17 @@ async def list_tools() -> list[Tool]:
             inputSchema=SearchCommunitiesArgs.model_json_schema(),
         ),
         Tool(
+            name="search_twitter_community_tweets",
+            description=(
+                "Search tweets posted in Twitter communities, across every community "
+                "(the Top and Latest tabs of X's community search). Each tweet has "
+                "community_id and community_name, the community it was posted in; pass "
+                "the id to get_twitter_community_detail. To find communities by name "
+                "use search_twitter_communities."
+            ),
+            inputSchema=SearchCommunityTweetsArgs.model_json_schema(),
+        ),
+        Tool(
             name="linkedin_get_profile",
             description=(
                 "Get a public LinkedIn profile with roles, education, public DOM verticals, "
@@ -1045,6 +1069,17 @@ async def call_tool(name: str, arguments: dict[str, Any]) -> list[TextContent] |
                 "communities": [_serialize_model(c) for c in communities_response.data],
                 "count": len(communities_response.data),
             }
+
+        elif name == "search_twitter_community_tweets":
+            args = SearchCommunityTweetsArgs(**arguments)
+            tweets = []
+            async for tweet in client.twitter.communities.search_tweets_across_communities_all(
+                args.query,
+                tweet_type=CommunitySearchTweetType(args.tweet_type),
+                max_items=args.max_results,
+            ):
+                tweets.append(_serialize_model(tweet))
+            result = {"tweets": tweets, "count": len(tweets)}
 
         elif name == "grok_ask":
             args = GrokAskArgs(**arguments)

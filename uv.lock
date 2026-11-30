@@ -1129,21 +1129,21 @@ wheels = [
 
 [[package]]
 name = "scrapebadger"
-version = "0.82.0"
+version = "0.85.0"
 source = { registry = "https://pypi.org/simple" }
 dependencies = [
     { name = "httpx" },
     { name = "pydantic" },
     { name = "websockets" },
 ]
-sdist = { url = "https://files.pythonhosted.org/packages/b8/f4/2e23b6031381b5e08e723f3cccbf775358f8c2d8bebf9c83cc3897d1987d/scrapebadger-0.82.0.tar.gz", hash = "sha256:4a1a6f743fdc4fbf8df36f6ff51e90a3c58631284aed360228ab15fb6a1ede46", size = 281539, upload-time = "2026-11-23T20:47:03.907Z" }
+sdist = { url = "https://files.pythonhosted.org/packages/60/12/735222e6fb33f8ac963ca285cfe5b71118bcdaa26f55dd58b2674e614c4d/scrapebadger-0.85.0.tar.gz", hash = "sha256:ab0b7919505fa9a6521601d18934ca869ed82e7ac09caf279a0cf74d925c815c", size = 291633, upload-time = "2026-11-30T19:03:48.645Z" }
 wheels = [
-    { url = "https://files.pythonhosted.org/packages/f7/48/678117f13106869a06e78a7d61fddace0c87afea7f96465e76b3eeac8bc0/scrapebadger-0.82.0-py3-none-any.whl", hash = "sha256:20b2e2d80b294efea0e868710001230e07d700505fdca9c4783a7ec0d15421e7", size = 434090, upload-time = "2026-11-23T20:47:02.466Z" },
+    { url = "https://files.pythonhosted.org/packages/84/84/627e1a6e037a24da437242be6e76f6de8624aeac033718b3f784fd6b4b5d/scrapebadger-0.85.0-py3-none-any.whl", hash = "sha256:777dacd3f50b7cdc623583830394146c8efbbb477909d62a2df17ae61b0fcb38", size = 435748, upload-time = "2026-11-30T19:03:47.029Z" },
 ]
 
 [[package]]
 name = "scrapebadger-mcp"
-version = "0.10.1"
+version = "0.11.0"
 source = { editable = "." }
 dependencies = [
     { name = "mcp" },
@@ -1167,7 +1167,7 @@ requires-dist = [
     { name = "pytest", marker = "extra == 'dev'", specifier = ">=8.0.0" },
     { name = "pytest-asyncio", marker = "extra == 'dev'", specifier = ">=0.23.0" },
     { name = "ruff", marker = "extra == 'dev'", specifier = ">=0.8.0" },
-    { name = "scrapebadger", specifier = ">=0.82.0" },
+    { name = "scrapebadger", specifier = ">=0.85.0" },
 ]
 provides-extras = ["dev"]
 

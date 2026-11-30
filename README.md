@@ -32,7 +32,7 @@ There are two ways to use it:
 | Where | `https://mcp.scrapebadger.com/mcp` | `uvx scrapebadger-mcp`, `pip install scrapebadger-mcp` or Docker |
 | Transport | Streamable HTTP | stdio |
 | Sign-in | OAuth with your ScrapeBadger account, or an API key | `SCRAPEBADGER_API_KEY` |
-| Tools | Every ScrapeBadger API: 500+ tools across 40+ products | 31 tools: Twitter/X, Google, LinkedIn, Grok, Facebook Marketplace, Yelp, GitHub, AutoScout24 |
+| Tools | Every ScrapeBadger API: 500+ tools across 40+ products | 32 tools: Twitter/X, Google, LinkedIn, Grok, Facebook Marketplace, Yelp, GitHub, AutoScout24 |
 | Install | None | Python 3.10+ or Docker |
 
 Both use the same credits as the REST API. Get an API key, or sign in with OAuth, at
@@ -84,7 +84,7 @@ directly, or `?apis=all` for every tool. See the
 
 ## Local server (this package)
 
-The local server runs on your machine over stdio and exposes the 31 tools listed under
+The local server runs on your machine over stdio and exposes the 32 tools listed under
 [Available tools](#available-tools). It needs an API key from your
 [ScrapeBadger dashboard](https://scrapebadger.com/dashboard/api-keys).
 
@@ -188,7 +188,7 @@ docker run -i --rm -e SCRAPEBADGER_API_KEY=sb_live_your_api_key_here scrapebadge
 
 ## Available tools
 
-The local server has 31 tools. It lists a tool only while ScrapeBadger's live endpoint catalog
+The local server has 32 tools. It lists a tool only while ScrapeBadger's live endpoint catalog
 lists its endpoint, and marks a deprecated or temporarily unavailable endpoint in the tool
 description. A call to a restricted endpoint returns the API's error and is not billed.
 
@@ -212,6 +212,7 @@ description. A call to a restricted endpoint returns the API's error and is not 
 | `get_twitter_list_tweets` | Recent tweets from a list's members |
 | `get_twitter_community_detail` | A community's name, description, member count, rules and admins |
 | `search_twitter_communities` | Search communities |
+| `search_twitter_community_tweets` | Search tweets across every community (Top or Latest); each tweet has `community_id` and `community_name` |
 
 ### Google
 

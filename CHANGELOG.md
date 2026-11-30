@@ -1,5 +1,11 @@
 # Changelog
 
+## [0.11.0] - 2026-11-30
+
+- New `search_twitter_community_tweets` tool (`GET /v1/twitter/communities/search_tweets`): search tweets posted in Twitter communities, across every community. These are the Top and Latest tabs of X's community search page; `tweet_type` picks the tab (`Top` by default). Each tweet has `community_id` and `community_name`, the community it was posted in. `search_twitter_communities` still finds communities by name. The local server now has 32 tools.
+- Requires ScrapeBadger Python SDK 0.85.0 (`scrapebadger>=0.85.0`). (SCR-756)
+- README: the troubleshooting section describes the max-concurrency 429 (`RateLimitError`), which replaced the per-minute rate limits on 2026-11-29. (SCR-736)
+
 ## [0.10.1] - 2026-11-24
 
 - The server starts and lists its tools without `SCRAPEBADGER_API_KEY`, so MCP clients and directories can inspect it before a key is set. Without a key the tool list does not read the live endpoint catalog, and every tool call returns an MCP error (`MissingApiKeyError`) that says how to set the key. Before, the server exited with code 1 at startup.
