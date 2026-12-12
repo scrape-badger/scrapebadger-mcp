@@ -52,7 +52,6 @@ TOOL_PATHS = {
     "facebook_marketplace_search": "/v1/facebook/marketplace/search",
     "facebook_marketplace_item": "/v1/facebook/marketplace/item/{item_id}",
     "linkedin_get_profile": "/v1/linkedin/profiles/{public_id}",
-    "linkedin_get_full_profile": "/v1/linkedin/profiles/{public_id}/full",
     "grok_ask": "/v1/grok/ask",
     "grok_brand_visibility": "/v1/grok/brand-visibility",
     "grok_get_conversation": "/v1/grok/conversations/{conversation_id}",
@@ -745,14 +744,6 @@ async def list_tools() -> list[Tool]:
             ),
             inputSchema=GetLinkedInProfileArgs.model_json_schema(),
         ),
-        Tool(
-            name="linkedin_get_full_profile",
-            description=(
-                "Get a full LinkedIn profile through the separately authenticated projection, "
-                "with paginated positions and richer verticals when visible to the server session."
-            ),
-            inputSchema=GetLinkedInProfileArgs.model_json_schema(),
-        ),
         # Google tools
         Tool(
             name="search_google",
@@ -1111,10 +1102,6 @@ async def call_tool(name: str, arguments: dict[str, Any]) -> list[TextContent] |
         elif name == "linkedin_get_profile":
             args = GetLinkedInProfileArgs(**arguments)
             result = await client.linkedin.get_profile(args.public_id, country=args.country)
-
-        elif name == "linkedin_get_full_profile":
-            args = GetLinkedInProfileArgs(**arguments)
-            result = await client.linkedin.get_full_profile(args.public_id, country=args.country)
 
         # Google tools
         elif name == "search_google":

@@ -1,5 +1,9 @@
 # Changelog
 
+## [0.12.0] - 2026-12-12
+
+- Removed the `linkedin_get_full_profile` tool. ScrapeBadger serves public LinkedIn data only, and `GET /v1/linkedin/profiles/{public_id}/full` is removed from the API: it needed a signed-in LinkedIn session that was never available, so every call failed (SB-001285). `linkedin_get_profile` returns the public profile. The local server now has 31 tools.
+
 ## [0.11.0] - 2026-11-30
 
 - New `search_twitter_community_tweets` tool (`GET /v1/twitter/communities/search_tweets`): search tweets posted in Twitter communities, across every community. These are the Top and Latest tabs of X's community search page; `tweet_type` picks the tab (`Top` by default). Each tweet has `community_id` and `community_name`, the community it was posted in. `search_twitter_communities` still finds communities by name. The local server now has 32 tools.
