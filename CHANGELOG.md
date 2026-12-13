@@ -1,5 +1,10 @@
 # Changelog
 
+## [0.13.0] - 2026-12-13
+
+### Added
+- Added eleven Allegro tools for keys with Allegro access. Pass `market` as `pl`, `cz`, `sk` or `hu` for Poland, Czechia, Slovakia or Hungary. The default is Poland. (SCR-800)
+
 ## [0.12.0] - 2026-12-12
 
 - Removed the `linkedin_get_full_profile` tool. ScrapeBadger serves public LinkedIn data only, and `GET /v1/linkedin/profiles/{public_id}/full` is removed from the API: it needed a signed-in LinkedIn session that was never available, so every call failed (SB-001285). `linkedin_get_profile` returns the public profile. The local server now has 31 tools.

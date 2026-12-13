@@ -23,18 +23,18 @@ class AllegroSearch(AllegroFilters):
     query: str = Field(min_length=1, max_length=200, description="Keywords or EAN")
 
 
-class AllegroSuggestionQuery(BaseModel):
+class AllegroSuggestionQuery(AllegroMarket):
     model_config = ConfigDict(extra="forbid")
     query: str = Field(min_length=1, max_length=200)
 
 
-class AllegroOpinionQuery(BaseModel):
+class AllegroOpinionQuery(AllegroMarket):
     model_config = ConfigDict(extra="forbid")
     page: int = Field(1, ge=1, le=100)
     rating: int | None = Field(None, ge=1, le=5)
 
 
-class AllegroRatingQuery(BaseModel):
+class AllegroRatingQuery(AllegroMarket):
     model_config = ConfigDict(extra="forbid")
     page: int = Field(1, ge=1, le=100)
     recommend: bool | None = None
@@ -43,7 +43,7 @@ class AllegroRatingQuery(BaseModel):
 Login = Annotated[str, Field(pattern="^[a-zA-Z0-9_-]{1,250}$")]
 
 
-class SellerSummary(BaseModel):
+class SellerSummary(AllegroMarket):
     model_config = ConfigDict(extra="forbid")
     login: Login
 
@@ -118,27 +118,33 @@ OPERATIONS: dict[str, tuple[str, str, type[BaseModel], str]] = {
         "/v1/allegro/suggestions",
         "get_suggestions",
         AllegroSuggestionQuery,
-        "Complete a search phrase with suggested queries, labels and images in Poland. 2 credits.",
+        "Complete a search phrase with suggested queries, labels and images. 2 credits.",
     ),
     "allegro_product_reviews": (
         "/v1/allegro/products/{product_id}/reviews",
         "list_product_reviews",
         ProductReviews,
-        "Page through Polish product reviews by UUID with star filters, "
+        "Page through product reviews by UUID with star filters, "
         "pros, cons and feature sentiment. 5 credits.",
     ),
     "allegro_seller_ratings": (
         "/v1/allegro/sellers/{seller_id}/ratings",
         "list_seller_ratings",
         SellerRatings,
-        "Read Polish seller feedback by numeric seller ID, including "
+        "Read seller feedback by numeric seller ID, including "
         "comments, reasons and rated offers. 5 credits.",
     ),
     "allegro_seller_summary": (
         "/v1/allegro/sellers/{login}/summary",
         "get_seller_summary",
         SellerSummary,
-        "Resolve a Polish seller login to its ID, recommendation "
+        "Resolve a seller login to its ID, recommendation "
         "percentage, feedback totals and account creation date. 5 credits.",
+    ),
+    "allegro_seller_shop": (
+        "/v1/allegro/sellers/{login}/shop",
+        "get_seller_shop",
+        SellerSummary,
+        "Get the shop name, seller ID and localized tabs by login. 5 credits.",
     ),
 }

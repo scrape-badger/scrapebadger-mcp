@@ -32,7 +32,7 @@ There are two ways to use it:
 | Where | `https://mcp.scrapebadger.com/mcp` | `uvx scrapebadger-mcp`, `pip install scrapebadger-mcp` or Docker |
 | Transport | Streamable HTTP | stdio |
 | Sign-in | OAuth with your ScrapeBadger account, or an API key | `SCRAPEBADGER_API_KEY` |
-| Tools | Every ScrapeBadger API: 500+ tools across 40+ products | up to 41 tools: Twitter/X, Google, LinkedIn, Grok, Facebook Marketplace, Yelp, GitHub, AutoScout24, Allegro |
+| Tools | Every ScrapeBadger API: 500+ tools across 40+ products | up to 42 tools: Twitter/X, Google, LinkedIn, Grok, Facebook Marketplace, Yelp, GitHub, AutoScout24, Allegro |
 | Install | None | Python 3.10+ or Docker |
 
 Both use the same credits as the REST API. Get an API key, or sign in with OAuth, at
@@ -84,7 +84,7 @@ directly, or `?apis=all` for every tool. See the
 
 ## Local server (this package)
 
-The local server runs on your machine over stdio and exposes up to 41 tools listed under
+The local server runs on your machine over stdio and exposes up to 42 tools listed under
 [Available tools](#available-tools). It needs an API key from your
 [ScrapeBadger dashboard](https://scrapebadger.com/dashboard/api-keys).
 
@@ -188,13 +188,13 @@ docker run -i --rm -e SCRAPEBADGER_API_KEY=sb_live_your_api_key_here scrapebadge
 
 ## Available tools
 
-The local server has up to 41 tools. It lists a tool only while ScrapeBadger's live endpoint catalog
+The local server has up to 42 tools. It lists a tool only while ScrapeBadger's live endpoint catalog
 lists its endpoint, and marks a deprecated or temporarily unavailable endpoint in the tool
 description. A call to a restricted endpoint returns the API's error and is not billed.
 
 ### Allegro
 
-These ten tools require a Python SDK with the `allegro` namespace and an API key with Allegro access.
+These eleven tools require a Python SDK with the `allegro` namespace and an API key with Allegro access.
 
 | Tool | Description |
 |------|-------------|
@@ -204,10 +204,13 @@ These ten tools require a Python SDK with the `allegro` namespace and an API key
 | `allegro_product_offers` | Compare competing offers using the complete product slug ending in its UUID. |
 | `allegro_offer` | Look up a numeric offer ID for specifications, stock, price, images and seller information. |
 | `allegro_reviews` | Read the sample of product reviews shown on an offer page. This is not a full review history. |
-| `allegro_suggestions` | Complete a search phrase with suggested queries, labels and images in Poland. |
-| `allegro_product_reviews` | Page through Polish product reviews by UUID with star filters, pros, cons and feature sentiment. |
-| `allegro_seller_ratings` | Read Polish seller feedback by numeric seller ID, including comments, reasons and rated offers. |
-| `allegro_seller_summary` | Resolve a Polish seller login to its ID, recommendation percentage, feedback totals and account creation date. |
+| `allegro_suggestions` | Complete a search phrase with suggested queries, labels and images. |
+| `allegro_product_reviews` | Page through product reviews by UUID with star filters, pros, cons and feature sentiment. |
+| `allegro_seller_ratings` | Read seller feedback by numeric seller ID, including comments, reasons and rated offers. |
+| `allegro_seller_summary` | Resolve a seller login to its ID, recommendation percentage, feedback totals and account creation date. |
+| `allegro_seller_shop` | Get a seller ID, shop name and localized tabs by login. |
+
+Every Allegro tool accepts `market` with `pl`, `cz`, `sk` or `hu`.
 
 ### Twitter/X
 
