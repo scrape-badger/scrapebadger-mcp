@@ -1167,7 +1167,10 @@ async def call_tool(name: str, arguments: dict[str, Any]) -> list[TextContent] |
         elif name in ALLEGRO_OPERATIONS:
             _, method, model, _ = ALLEGRO_OPERATIONS[name]
             values = model.model_validate(arguments).model_dump(exclude_none=True)
-            result = await getattr(client.allegro, method)(**values)
+            namespace = getattr(client, "allegro", None)
+            if namespace is None:
+                raise RuntimeError("The installed ScrapeBadger SDK lacks Allegro support")
+            result = await getattr(namespace, method)(**values)
 
         elif name == "yelp_list_markets":
             ListYelpMarketsArgs(**arguments)
