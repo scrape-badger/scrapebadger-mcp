@@ -84,7 +84,7 @@ class TestListTools:
         # Check we have the expected number of tools
         from scrapebadger import ScrapeBadger
 
-        assert len(tools) == (42 if hasattr(ScrapeBadger, "allegro") else 31)
+        assert len(tools) == (43 if hasattr(ScrapeBadger, "allegro") else 31)
 
         # Check specific tools exist
         tool_names = [t.name for t in tools]

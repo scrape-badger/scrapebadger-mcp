@@ -2,7 +2,7 @@
 
 from typing import Annotated, Literal
 
-from pydantic import BaseModel, ConfigDict, Field
+from pydantic import BaseModel, ConfigDict, Field, model_validator
 
 
 class AllegroMarket(BaseModel):
@@ -32,6 +32,15 @@ class AllegroOpinionQuery(AllegroMarket):
     model_config = ConfigDict(extra="forbid")
     page: int = Field(1, ge=1, le=100)
     rating: int | None = Field(None, ge=1, le=5)
+    sort: Literal["newest", "most_helpful"] | None = None
+    feature_id: str | None = Field(None, pattern=r"^[0-9]{1,20}$")
+    sentiment: Literal["positive", "negative", "neutral"] | None = None
+
+    @model_validator(mode="after")
+    def check_sentiment(self) -> "AllegroOpinionQuery":
+        if self.sentiment and not self.feature_id:
+            raise ValueError("sentiment requires feature_id")
+        return self
 
 
 class AllegroRatingQuery(AllegroMarket):
@@ -64,10 +73,14 @@ class Offer(AllegroMarket):
     offer_id: str = Field(pattern="^[0-9]{5,20}$")
 
 
-class ProductReviews(AllegroOpinionQuery):
+class RepresentativeOffer(AllegroMarket):
     product_id: str = Field(
         pattern="^[a-fA-F0-9]{8}-[a-fA-F0-9]{4}-[a-fA-F0-9]{4}-[a-fA-F0-9]{4}-[a-fA-F0-9]{12}$"
     )
+
+
+class ProductReviews(AllegroOpinionQuery, RepresentativeOffer):
+    pass
 
 
 class SellerRatings(AllegroRatingQuery):
@@ -119,6 +132,12 @@ OPERATIONS: dict[str, tuple[str, str, type[BaseModel], str]] = {
         "get_suggestions",
         AllegroSuggestionQuery,
         "Complete a search phrase with suggested queries, labels and images. 2 credits.",
+    ),
+    "allegro_representative_offer": (
+        "/v1/allegro/products/{product_id}/representative-offer",
+        "get_representative_offer",
+        RepresentativeOffer,
+        "Resolve the representative offer ID and URL for a product UUID and market. 5 credits.",
     ),
     "allegro_product_reviews": (
         "/v1/allegro/products/{product_id}/reviews",

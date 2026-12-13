@@ -10,7 +10,7 @@ from scrapebadger_mcp.server import TOOL_PATHS
 
 
 def test_catalog_matches_sdk_support() -> None:
-    assert len(OPERATIONS) == 11
+    assert len(OPERATIONS) == 12
     for name, (path, _, _, _) in OPERATIONS.items():
         if hasattr(ScrapeBadger, "allegro"):
             assert TOOL_PATHS[name] == path

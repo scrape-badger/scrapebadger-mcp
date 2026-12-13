@@ -3,7 +3,7 @@
 ## [0.13.0] - 2026-12-13
 
 ### Added
-- Added eleven Allegro tools for keys with Allegro access. Pass `market` as `pl`, `cz`, `sk` or `hu` for Poland, Czechia, Slovakia or Hungary. The default is Poland. (SCR-800)
+- Added twelve Allegro tools for keys with Allegro access. Pass `market` as `pl`, `cz`, `sk` or `hu` for Poland, Czechia, Slovakia or Hungary. The default is Poland. (SCR-800)
 
 ## [0.12.0] - 2026-12-12
 
