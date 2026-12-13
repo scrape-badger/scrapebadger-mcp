@@ -24,7 +24,14 @@ from pydantic import BaseModel, Field, field_validator, model_validator
 from scrapebadger import ScrapeBadger, ScrapeBadgerError
 from scrapebadger.twitter import CommunitySearchTweetType
 
+from scrapebadger_mcp.allegro import OPERATIONS as ALLEGRO_OPERATIONS
+
+# Source checkouts can run against the previous SDK during a staged release.
+if not hasattr(ScrapeBadger, "allegro"):
+    ALLEGRO_OPERATIONS = {}
+
 TOOL_PATHS = {
+    **{name: op[0] for name, op in ALLEGRO_OPERATIONS.items()},
     "get_twitter_user_profile": "/v1/twitter/users/{username}/by_username",
     "get_twitter_user_about": "/v1/twitter/users/{username}/about",
     "search_twitter_users": "/v1/twitter/users/search_users",
@@ -875,6 +882,11 @@ async def list_tools() -> list[Tool]:
         ),
     ]
 
+    tools.extend(
+        Tool(name=name, description=description, inputSchema=model.model_json_schema())
+        for name, (_, _, model, description) in ALLEGRO_OPERATIONS.items()
+    )
+
     if _api_key() is None:
         # Without a key, list every tool and skip the live catalog, so a client or an MCP
         # directory can inspect the server before a key is set. Calls return the key error.
@@ -1151,6 +1163,11 @@ async def call_tool(name: str, arguments: dict[str, Any]) -> list[TextContent] |
         elif name == "facebook_marketplace_item":
             args = GetMarketplaceItemArgs(**arguments)
             result = await client.facebook.get_a_marketplace_item(args.item_id)
+
+        elif name in ALLEGRO_OPERATIONS:
+            _, method, model, _ = ALLEGRO_OPERATIONS[name]
+            values = model.model_validate(arguments).model_dump(exclude_none=True)
+            result = await getattr(client.allegro, method)(**values)
 
         elif name == "yelp_list_markets":
             ListYelpMarketsArgs(**arguments)
