@@ -44,7 +44,7 @@ The hosted server at `https://mcp.scrapebadger.com/mcp` reaches every ScrapeBadg
 including Twitter/X, Instagram, Facebook, LinkedIn, TikTok, YouTube, Reddit, Google (Search,
 AI Mode, Maps, News, Shopping, Jobs, Hotels, Scholar and more), Bing, Yahoo, Baidu, DuckDuckGo,
 Amazon, eBay, Walmart, Target, Etsy, AliExpress, Vinted, Zillow, Redfin, Idealista, ChatGPT,
-Perplexity, Gemini, Copilot, Grok and the Web Scraping API for any URL. Nothing to install.
+Gemini, Copilot, Grok and the Web Scraping API for any URL. Nothing to install.
 
 **Claude (claude.ai and Claude Desktop):** go to **Settings > Connectors > Add custom
 connector**, enter `https://mcp.scrapebadger.com/mcp`, then sign in and approve. No API key
@@ -328,7 +328,7 @@ These tools return the API response unchanged, so every native field stays avail
 [AutoScout24](https://docs.scrapebadger.com/api-reference/endpoint/autoscout24/listing) docs.
 
 For any other ScrapeBadger API (Amazon, Instagram, YouTube, TikTok, Reddit, ChatGPT,
-Perplexity, the Web Scraping API and the rest), use the [hosted server](#hosted-server-recommended).
+the Web Scraping API and the rest), use the [hosted server](#hosted-server-recommended).
 
 ---
 
