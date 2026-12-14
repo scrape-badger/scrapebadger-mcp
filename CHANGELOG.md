@@ -1,5 +1,9 @@
 # Changelog
 
+## [0.14.0] - 2026-12-14
+
+- Removed Perplexity from the supported-engines list. The Perplexity Scraper API (`/v1/perplexity/*`) has been retired and now returns HTTP 410; it is no longer available on the hosted server or anywhere else. The local server never exposed Perplexity tools, so its tool set is unchanged. (SCR-808)
+
 ## [0.13.0] - 2026-12-13
 
 ### Added

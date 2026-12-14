@@ -1,6 +1,6 @@
 [project]
 name = "scrapebadger-mcp"
-version = "0.13.0"
+version = "0.14.0"
 description = "MCP server for ScrapeBadger - Twitter/X, Google Search and AI Mode, LinkedIn, Grok, Facebook Marketplace, Yelp, GitHub, AutoScout24 and Allegro for AI agents"
 readme = "README.md"
 license = { text = "MIT" }
