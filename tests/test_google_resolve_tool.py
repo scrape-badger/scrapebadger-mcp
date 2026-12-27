@@ -151,7 +151,7 @@ async def test_schema_takes_1_to_25_rows_with_a_link_token() -> None:
 async def test_descriptions_tell_an_agent_how_to_use_it() -> None:
     tools = {t.name: t.description or "" for t in await list_tools()}
     for phrase in (
-        "organic results of search_google that carry a link_token",
+        "organic results or the ai_overview references of search_google that carry a link_token",
         "1 to 25",
         "resolved row",
         "not-ready row has link_token and retry_after_seconds (1 or more)",

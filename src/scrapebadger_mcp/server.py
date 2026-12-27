@@ -410,8 +410,9 @@ class GoogleResolveLinksArgs(BaseModel):
         min_length=1,
         max_length=25,
         description=(
-            "1 to 25 result rows that each have a link_token. Organic results from "
-            "search_google can be sent as they are: other fields are returned unchanged."
+            "1 to 25 result rows that each have a link_token. Organic results and "
+            "ai_overview references from search_google can be sent as they are: other "
+            "fields are returned unchanged."
         ),
         json_schema_extra={
             "items": {
@@ -760,8 +761,9 @@ async def list_tools() -> list[Tool]:
                 "perspectives, discussions and forums, short videos and related searches. "
                 "Set expand_related_questions to also get the People Also Ask answers. "
                 "Organic results whose link is a google.com/goto redirect carry link_token "
-                "and retry_after_seconds; pass them to google_resolve_links to get the "
-                "real URLs."
+                "and retry_after_seconds, and so do the sources in ai_overview.references, "
+                "which also name their site in domain; pass them to google_resolve_links to "
+                "get the real URLs."
             ),
             inputSchema=SearchGoogleArgs.model_json_schema(),
         ),
@@ -782,8 +784,9 @@ async def list_tools() -> list[Tool]:
             name="google_resolve_links",
             description=(
                 "Get the real URLs of Google results whose link is a google.com/goto "
-                "redirect. Send the organic results of search_google that carry a "
-                "link_token, 1 to 25 per call; other fields come back unchanged. Rows come "
+                "redirect. Send the organic results or the ai_overview references of "
+                "search_google that carry a link_token, 1 to 25 per call; other fields come "
+                "back unchanged. Rows come "
                 "back in the order sent. A resolved row has the result's own URL in link "
                 "and no link_token. A not-ready row has link_token and retry_after_seconds "
                 "(1 or more): wait that many seconds, then send the row again with its "
