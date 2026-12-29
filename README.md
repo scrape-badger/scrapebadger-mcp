@@ -243,13 +243,14 @@ Every Allegro tool accepts `market` with `pl`, `cz`, `sk` or `hu`.
 | `google_ai_mode_search` | Google AI Mode (`/v1/google/ai-mode/search`): the generative answer as `markdown` and `text_blocks` with its cited `references`, optionally localised with `location`, `lat` + `lon` or `uule` |
 | `google_resolve_links` | Real URLs for Google results (`POST /v1/google/resolve`): send the `search_google` organic results that carry a `link_token`, 1 to 25 per call, and get each row back resolved, not ready or failed. No credits |
 
-`search_google` takes `q`, `gl`, `hl`, `start`, `location`, `ai_overview` and
-`expand_related_questions`, plus Google's own request parameters. Google loads a People Also
+`search_google` takes `q`, `gl`, `hl`, `start`, `location`, `ai_overview`,
+`expand_related_questions` and `include_ads`, plus Google's own request parameters. Google loads a People Also
 Ask answer only when the question is clicked, so by default `related_questions` holds the
 questions without answers. `expand_related_questions: true` opens every question the page
 shows (usually four) and a number `N` opens the first N; each answered question then carries
 `text_blocks` and `references`. Each answered question costs one more search
 (credits = 20 x (1 + answered)), and a question whose answer does not come back is not billed.
+`include_ads: true` reads the ads from Google's ad preview when the results page has none.
 See the [Google web search docs](https://docs.scrapebadger.com/api-reference/google/google-search/google-web-search).
 
 Google can return a result's `link` as a redirect (`https://www.google.com/goto?url=...`) and

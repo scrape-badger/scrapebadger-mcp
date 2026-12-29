@@ -60,6 +60,7 @@ class TestToolArgs:
         assert (args.gl, args.hl, args.start) == ("us", "en", 0)
         assert args.ai_overview is False
         assert args.expand_related_questions is None
+        assert args.include_ads is False
 
     @pytest.mark.parametrize("value", [True, False, 0, 2, 99])
     def test_search_google_expand_related_questions_accepts(self, value: bool | int) -> None:
@@ -140,6 +141,7 @@ class TestCallTool:
             hl="en",
             start=0,
             ai_overview=False,
+            include_ads=False,
             expand_related_questions=2,
             no_cache=False,
         )

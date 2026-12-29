@@ -265,6 +265,14 @@ class SearchGoogleArgs(BaseModel):
             "whose answer does not come back is not billed. Adds about a second per question."
         ),
     )
+    include_ads: bool = Field(
+        default=False,
+        description=(
+            "When the results page has no text ads, read them from Google's ad preview. "
+            "search_metadata.ads_status then says present, absent (no ads) or unavailable "
+            "(a retry may return them). Adds a few seconds."
+        ),
+    )
 
     domain: str | None = Field(default=None, description="Google domain country hint.")
     uule: str | None = Field(default=None, description="Encoded Google location.")
@@ -760,6 +768,7 @@ async def list_tools() -> list[Tool]:
                 "knowledge graph, AI Overview, People Also Ask, shopping results, "
                 "perspectives, discussions and forums, short videos and related searches. "
                 "Set expand_related_questions to also get the People Also Ask answers. "
+                "Set include_ads to see text ads more often. "
                 "Organic results whose link is a google.com/goto redirect carry link_token "
                 "and retry_after_seconds, and so do the sources in ai_overview.references, "
                 "which also name their site in domain; pass them to google_resolve_links to "

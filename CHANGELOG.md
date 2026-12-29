@@ -1,5 +1,11 @@
 # Changelog
 
+## [0.15.0] - 2026-12-29
+
+- `search_google` takes `include_ads`: when the results page has no text ads, they are read from Google's ad preview. `search_metadata.ads_status` then says `present`, `absent` or `unavailable`. (SB-001368)
+- `search_google` results: the sources in `ai_overview.references` can be passed to `google_resolve_links` too. (SCR-881)
+- Requires ScrapeBadger Python SDK 0.99.0 (`scrapebadger>=0.99.0`).
+
 ## [0.14.0] - 2026-12-14
 
 - Removed Perplexity from the supported-engines list. The Perplexity Scraper API (`/v1/perplexity/*`) has been retired and now returns HTTP 410; it is no longer available on the hosted server or anywhere else. The local server never exposed Perplexity tools, so its tool set is unchanged. (SCR-808)
