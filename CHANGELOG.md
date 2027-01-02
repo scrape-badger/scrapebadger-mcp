@@ -1,5 +1,11 @@
 # Changelog
 
+## [0.16.0] - 2027-01-02
+
+### Added
+- Twelve Kayak tools: flight, hotel and rental car searches with the price at every provider, flight and car price calendars, a calendar of low, medium and high hotel days for a city, destinations to explore, hotel details, rates and guest reviews, places, and Kayak's 59 country sites (`market`). They have the same names as on the hosted server. The local server now has 55 tools. (SCR-908)
+- Requires ScrapeBadger Python SDK 0.109.0 (`scrapebadger>=0.109.0`).
+
 ## [0.15.0] - 2026-12-29
 
 - `search_google` takes `include_ads`: when the results page has no text ads, they are read from Google's ad preview. `search_metadata.ads_status` then says `present`, `absent` or `unavailable`. (SB-001368)
