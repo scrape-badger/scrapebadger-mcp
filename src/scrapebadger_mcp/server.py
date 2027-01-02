@@ -2,8 +2,8 @@
 
 This module implements the Model Context Protocol (MCP) server for ScrapeBadger,
 providing AI agents with Twitter/X, Google Search and AI Mode, LinkedIn profiles, Grok
-answers, public Facebook Marketplace, Yelp business search, GitHub repository detail and
-AutoScout24 listing detail.
+answers, public Facebook Marketplace, Yelp business search, GitHub repository detail,
+AutoScout24 listing detail, Allegro, and Kayak flights, hotels and rental cars.
 
 The server starts and lists its tools without an API key, so a client or an MCP directory
 can inspect it; each tool call then needs ``SCRAPEBADGER_API_KEY``.
@@ -25,6 +25,7 @@ from scrapebadger import ScrapeBadger, ScrapeBadgerError
 from scrapebadger.twitter import CommunitySearchTweetType
 
 from scrapebadger_mcp.allegro import OPERATIONS as ALLEGRO_OPERATIONS
+from scrapebadger_mcp.kayak import OPERATIONS as KAYAK_OPERATIONS
 
 # Source checkouts can run against the previous SDK during a staged release.
 if not hasattr(ScrapeBadger, "allegro"):
@@ -32,6 +33,7 @@ if not hasattr(ScrapeBadger, "allegro"):
 
 TOOL_PATHS = {
     **{name: op[0] for name, op in ALLEGRO_OPERATIONS.items()},
+    **{name: op[0] for name, op in KAYAK_OPERATIONS.items()},
     "get_twitter_user_profile": "/v1/twitter/users/{username}/by_username",
     "get_twitter_user_about": "/v1/twitter/users/{username}/about",
     "search_twitter_users": "/v1/twitter/users/search_users",
@@ -896,7 +898,7 @@ async def list_tools() -> list[Tool]:
 
     tools.extend(
         Tool(name=name, description=description, inputSchema=model.model_json_schema())
-        for name, (_, _, model, description) in ALLEGRO_OPERATIONS.items()
+        for name, (_, _, model, description) in (ALLEGRO_OPERATIONS | KAYAK_OPERATIONS).items()
     )
 
     if _api_key() is None:
@@ -1183,6 +1185,11 @@ async def call_tool(name: str, arguments: dict[str, Any]) -> list[TextContent] |
             if namespace is None:
                 raise RuntimeError("The installed ScrapeBadger SDK lacks Allegro support")
             result = await getattr(namespace, method)(**values)
+
+        elif name in KAYAK_OPERATIONS:
+            _, method, model, _ = KAYAK_OPERATIONS[name]
+            values = model.model_validate(arguments).model_dump(exclude_none=True)
+            result = await getattr(client.kayak, method)(**values)
 
         elif name == "yelp_list_markets":
             ListYelpMarketsArgs(**arguments)

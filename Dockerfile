@@ -28,7 +28,7 @@ RUN uv sync --locked --no-dev --no-editable
 FROM python:3.12-slim
 
 LABEL org.opencontainers.image.title="ScrapeBadger MCP server" \
-      org.opencontainers.image.description="MCP server for ScrapeBadger: Twitter/X, Google, LinkedIn, Grok, Facebook Marketplace, Yelp, GitHub and AutoScout24 tools for AI agents" \
+      org.opencontainers.image.description="MCP server for ScrapeBadger: Twitter/X, Google, LinkedIn, Grok, Facebook Marketplace, Yelp, GitHub, AutoScout24, Allegro and Kayak tools for AI agents" \
       org.opencontainers.image.source="https://github.com/scrape-badger/scrapebadger-mcp" \
       org.opencontainers.image.url="https://scrapebadger.com" \
       org.opencontainers.image.licenses="MIT" \

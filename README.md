@@ -32,7 +32,7 @@ There are two ways to use it:
 | Where | `https://mcp.scrapebadger.com/mcp` | `uvx scrapebadger-mcp`, `pip install scrapebadger-mcp` or Docker |
 | Transport | Streamable HTTP | stdio |
 | Sign-in | OAuth with your ScrapeBadger account, or an API key | `SCRAPEBADGER_API_KEY` |
-| Tools | Every ScrapeBadger API: 500+ tools across 40+ products | up to 43 tools: Twitter/X, Google, LinkedIn, Grok, Facebook Marketplace, Yelp, GitHub, AutoScout24, Allegro |
+| Tools | Every ScrapeBadger API: 500+ tools across 40+ products | up to 55 tools: Twitter/X, Google, LinkedIn, Grok, Facebook Marketplace, Yelp, GitHub, AutoScout24, Allegro, Kayak |
 | Install | None | Python 3.10+ or Docker |
 
 Both use the same credits as the REST API. Get an API key, or sign in with OAuth, at
@@ -84,7 +84,7 @@ directly, or `?apis=all` for every tool. See the
 
 ## Local server (this package)
 
-The local server runs on your machine over stdio and exposes up to 43 tools listed under
+The local server runs on your machine over stdio and exposes up to 55 tools listed under
 [Available tools](#available-tools). It needs an API key from your
 [ScrapeBadger dashboard](https://scrapebadger.com/dashboard/api-keys).
 
@@ -182,13 +182,15 @@ docker run -i --rm -e SCRAPEBADGER_API_KEY=sb_live_your_api_key_here scrapebadge
 
 > "Find pizza places in Toronto on Yelp, sorted by rating"
 
+> "Find the cheapest week in March to fly from New York to Lisbon on Kayak, then list three hotels there"
+
 > "Show me used road bikes on Facebook Marketplace within 20 km of London, listed in the last two days"
 
 ---
 
 ## Available tools
 
-The local server has up to 43 tools. It lists a tool only while ScrapeBadger's live endpoint catalog
+The local server has up to 55 tools. It lists a tool only while ScrapeBadger's live endpoint catalog
 lists its endpoint, and marks a deprecated or temporarily unavailable endpoint in the tool
 description. A call to a restricted endpoint returns the API's error and is not billed.
 
@@ -313,6 +315,27 @@ See the [Grok docs](https://docs.scrapebadger.com/grok/overview).
 Follow the opaque `end_cursor`, including after empty filtered pages. Coverage is partial and
 newest-first order applies within each page. See the
 [Facebook docs](https://docs.scrapebadger.com/facebook/overview).
+
+### Kayak
+
+| Tool | Description |
+|------|-------------|
+| `kayak_flights_search` | Flights one way, round trip or multi-city (`legs`), with every provider's price, bags, terms and booking link. 10 credits |
+| `kayak_flights_calendar` | What a route costs on each day of the coming year, marked low, medium or high. 5 credits |
+| `kayak_flights_explore` | Where you can fly from an airport and the lowest price for each place. 5 credits |
+| `kayak_hotels_search` | Hotels for a stay in a city, region or near a landmark, with the price at every provider. 10 credits |
+| `kayak_hotels_calendar` | Which days of the coming year are low, medium or high for hotels in a city. Levels only, no prices. 5 credits |
+| `kayak_hotels_by_hotel_id` | One hotel: address, stars, amenities, policies, photos and what is around it. 5 credits |
+| `kayak_hotels_by_hotel_id_rates` | Every rate for one hotel and one stay, by provider and room. 5 credits |
+| `kayak_hotels_by_hotel_id_reviews` | Guest reviews of a hotel, with pros, cons and topics. 5 credits |
+| `kayak_cars_search` | Rental cars at an airport or in a city, with the price at every provider. 10 credits |
+| `kayak_cars_calendar` | What a rental car costs in a place on each day of the coming year. 5 credits |
+| `kayak_places` | Codes of airports, cities, regions and hotels, for the other Kayak tools. 2 credits |
+| `kayak_markets` | Kayak's 59 country sites with their currency and language. 1 credit |
+
+`market` picks the country site and its currency (default `us`). A search that nobody made lately takes 15 to 45
+seconds: `max_wait` shortens it, and `complete` says whether Kayak had finished. Results that are empty are free. See the
+[Kayak docs](https://docs.scrapebadger.com/kayak/overview).
 
 ### Yelp, GitHub and AutoScout24
 

@@ -70,7 +70,7 @@ async def test_inventory_has_every_tool_once() -> None:
         len(names)
         == len(set(names))
         == len(TOOL_PATHS)
-        == (43 if hasattr(ScrapeBadger, "allegro") else 31)
+        == (55 if hasattr(ScrapeBadger, "allegro") else 43)
     )
     assert set(DEDICATED) <= set(names)
 
